@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section id="checkout" class="section-p1">
+        <h2>Checkout</h2>
+
+        <div class="checkout-container">
+
+            <!-- Billing Form -->
+            <div class="billing-details">
+                <h3>Billing Details</h3>
+                <form id="billingForm">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="text" placeholder="Phone Number" required>
+                    <input type="text" placeholder="Address" required>
+                    <input type="text" placeholder="City" required>
+                    <input type="text" placeholder="Postal Code" required>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h3>Order Summary</h3>
+                <div id="orderItems">
+                    <!-- Yahan cart items aayenge -->
+                </div>
+
+                <div class="order-total">
+                    <p>Subtotal: <span id="subtotalAmount">$0.00</span></p>
+                    <p>Shipping: <span>Free</span></p>
+                    <h4>Total: <span id="totalAmount">$0.00</span></h4>
+                </div>
+
+                <button class="normal" onclick="placeOrder()">Place Order</button>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        function loadOrderSummary() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let orderItems = document.getElementById('orderItems');
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                let div = document.createElement('div');
+                div.className = 'order-item';
+                div.innerHTML = `
+                    ${item.title} (x${item.quantity}) - $${(item.price * item.quantity).toFixed(2)}
+                `;
+                orderItems.appendChild(div);
+
+                subtotal += item.price * item.quantity;
+            });
+
+            document.getElementById('subtotalAmount').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('totalAmount').innerText = `$${subtotal.toFixed(2)}`;
+        }
+
+        function placeOrder() {
+            alert("Order Placed Successfully!");
+            localStorage.removeItem('cart'); // Clear the cart
+            window.location.href = 'index.html'; // Redirect to home or thank you page
+        }
+
+        window.onload = loadOrderSummary;
+    </script>
+
+</body>
+
+</html>

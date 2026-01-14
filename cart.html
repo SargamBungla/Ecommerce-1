@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Document</title>
+     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+     <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+     <section id="header">
+          <a href="#"><img src="img/logo.png" class="logo" alt=""></a>
+
+          <div>
+               <ul id="navbar">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a class="active" href="cart.html" id="lg-bag"><i class='bx bx-shopping-bag'></i></a></li>
+                    <a href="#" id="close"><i class='bx bx-x'></i></a>
+               </ul>
+          </div>
+          <div id="mobile">
+               <a href="cart.html"><i class='bx bx-shopping-bag'></i></a>
+               <i id="bar" class='bx bx-sidebar'></i>
+          </div>
+
+     </section>
+
+     <section id="section-header" class="about-header">
+          <h2>#let's_talk</h2>
+          <p>LEAVE A MESSAGE. We love to hear from you!</p>
+     </section>
+
+     <section id="cart" class="section-p1">
+          <table width="100%">
+               <thead>
+                    <tr>
+                         <td>Remove</td>
+                         <td>Image</td>
+                         <td>Products</td>
+                         <td>Price</td>
+                         <td>Quantity</td>
+                         <td>Subtotal</td>
+                    </tr>
+               </thead>
+
+               <tbody id="cartTableBody">     
+<!--                     <tr>
+                         <td><a href="#"><i class="far fa-times-circle"></i></a></td>
+                         <td><img src="img/f1.jpg" alt=""></td>
+                         <td>Cartoon Astronaut T-shirts</td>
+                         <td>$119.12</td>
+                         <td><input type="number" value="1"></td>
+                       <td>$119.12</td>
+                    </tr>  -->                  
+               </tbody>
+
+          </table>
+     </section>
+
+     <section id="cart-add" class="section-p1">
+          <div id="coupon">
+               <h3>Apply Coupan</h3>
+               <div>
+                    <input type="text" id="couponCode" placeholder="Enter Your Coupan">
+                    <button class="normal" onclick="applyCoupon()">Apply</button>
+               </div>
+          </div>
+
+          <div id="subtotal">
+               <h3>Cart Totals</h3>
+               <table>
+                    <tr>
+                         <td>Cart Subtotal</td>
+                         <td>$ 335</td>
+                    </tr>
+                    <tr>
+                         <td>Shipping</td>
+                         <td>Free</td>
+                    </tr>
+                    <tr>
+                         <td><strong>Total</strong></td>
+                         <td><strong>$ 335</strong></td>
+                    </tr>
+               </table>
+               <button class="normal">Proceed to checkout</button>
+          </div>
+          <div id="cartItems"></div>
+     </section>
+
+     <footer class="section-p1">
+          <div class="col">
+               <img class="logo" src="img/logo.png" alt="">
+               <h4>Contact</h4>
+               <p><strong>Address: </strong> 562 Wellingston Road, Street 32, San Francisco</p>
+               <p><strong>Phone: </strong> +01 2222 365 /(+91) 01 2345 6789</p>
+               <p><strong>Hours: </strong> 10:00 - 18:00, Mon - Sat</p>
+               <div class="follow">
+                    <h4>Follow us</h4>
+                    <div class="icon">
+                         <i class='bx bxl-facebook'></i>
+                         <i class='bx bxl-twitter'></i>
+                         <i class='bx bxl-instagram'></i>
+                         <i class='bx bxl-pinterest-alt'></i>
+                         <i class='bx bxl-youtube'></i>
+                    </div>
+               </div>
+          </div>
+
+          <div class="col">
+               <h4>About</h4>
+               <a href="#">About us</a>
+               <a href="#">Delivery Information</a>
+               <a href="#">Privacy Policy</a>
+               <a href="#">Terms & Condition</a>
+               <a href="#">Contact Us</a>
+          </div>
+
+          <div class="col">
+               <h4>My Account</h4>
+               <a href="#">Sign In</a>
+               <a href="#">View Cart</a>
+               <a href="#">My Wishlist</a>
+               <a href="#">Track My Order </a>
+               <a href="#">Help</a>
+          </div>
+
+          <div class="col install">
+               <h4>Install App</h4>
+               <p>From App Store or Google Play</p>
+               <div class="row">
+                    <img src="img/app.jpg">
+                    <img src="img/play.jpg">
+               </div>
+               <P>Secured Payment Gateways</P>
+               <img src="img/pay.png">
+          </div>
+
+          <div class="copyright">
+               <p>&copy; 2025, Sargam etc - HTML CSS Ecommerce Template</p>
+          </div>
+
+
+     </footer>
+
+
+
+     <script>
+
+          function displayCart() {
+               let cart = JSON.parse(localStorage.getItem('cart')) || [];
+               let cartTableBody = document.getElementById('cartTableBody');
+
+               cartTableBody.innerHTML = ''; // Clear previous cart items
+
+               let subtotal = 0;
+
+               cart.forEach(item => {
+                    let row = `
+        <tr>
+            <td><a href="#" onclick="removeFromCart('${item.title}')"><i class='bx bxs-x-circle'></i></a></td>
+            <td><img src="${item.imageSrc}" alt="${item.title}" width="70"></td>
+            <td>${item.title}</td>
+            <td>$${item.price.toFixed(2)}</td>
+            <td>${item.quantity}</td>
+            <td>$${(item.price * item.quantity).toFixed(2)}</td>
+        </tr>
+        `;
+                    cartTableBody.innerHTML += row;
+
+                    subtotal += item.price * item.quantity;
+               });
+
+               window.currentSubtotal = subtotal;
+
+               updateSubtotal(subtotal);
+
+          }
+
+          function updateSubtotal(subtotal) {
+               let subtotalTd = document.querySelector('#subtotal table tr:nth-child(1) td:nth-child(2)');
+               let totalTd = document.querySelector('#subtotal table tr:nth-child(3) td:nth-child(2)');
+
+               subtotalTd.innerText = `$ ${subtotal.toFixed(2)}`;
+               totalTd.innerHTML = `<strong>$ ${subtotal.toFixed(2)}</strong>`;
+          }
+
+          function applyCoupon() {
+               let couponInput = document.getElementById('couponCode');
+               let couponCode = couponInput.value.trim();
+               let discount = 0;
+
+               if (couponCode === 'SARGAM10') {
+                    discount = 10;
+               } else if (couponCode === 'SARGAM20') {
+                    discount = 20;
+               } else {
+                    alert('Invalid Coupon Code');
+                    return;
+               }
+
+               let discountedTotal = window.currentSubtotal - (window.currentSubtotal * discount / 100);
+
+               let subtotalTd = document.querySelector('#subtotal table tr:nth-child(1) td:nth-child(2)');
+               let totalTd = document.querySelector('#subtotal table tr:nth-child(3) td:nth-child(2)');
+
+               subtotalTd.innerText = `$ ${discountedTotal.toFixed(2)}`;
+               totalTd.innerHTML = `<strong>$ ${discountedTotal.toFixed(2)}</strong>`;
+
+               alert(`Coupon Applied! You got ${discount}% off.`);
+          }
+
+          function removeFromCart(title) {
+               let cart = JSON.parse(localStorage.getItem('cart')) || [];
+               cart = cart.filter(item => item.title !== title);
+               localStorage.setItem('cart', JSON.stringify(cart));
+               displayCart();
+          }
+
+          // Page load pe dikhaye cart
+          window.onload = displayCart;
+
+     </script>
+
+
+
+</body>
+
+</html>
